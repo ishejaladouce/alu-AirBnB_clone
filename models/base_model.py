@@ -13,11 +13,11 @@ class BaseModel:
     BaseModel class that defines all common attributes/methods
     for other classes in the AirBnB clone project
     """
-    
+
     def __init__(self, *args, **kwargs):
         """
         Initializes a new BaseModel instance
-        
+
         Args:
             *args: Unused
             **kwargs: Dictionary representation of an instance
@@ -38,16 +38,16 @@ class BaseModel:
             self.created_at = datetime.now()
             self.updated_at = self.created_at
             models.storage.new(self)
-    
+
     def __str__(self):
         """
         Returns string representation of the instance
-        
+
         Returns:
             str: String in format [<class name>] (<self.id>) <self.__dict__>
         """
         return f"[{self.__class__.__name__}] ({self.id}) {self.__dict__}"
-    
+
     def save(self):
         """
         Updates the updated_at attribute with current datetime
@@ -55,11 +55,11 @@ class BaseModel:
         """
         self.updated_at = datetime.now()
         models.storage.save()
-    
+
     def to_dict(self):
         """
         Converts instance to dictionary for serialization
-        
+
         Returns:
             dict: Dictionary containing all keys/values of instance
         """
