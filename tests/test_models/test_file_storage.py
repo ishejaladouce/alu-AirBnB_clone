@@ -3,8 +3,8 @@
 Unit tests for FileStorage class
 """
 
-import unittest
 import os
+import unittest
 import json
 from models.base_model import BaseModel
 from models.engine.file_storage import FileStorage
@@ -96,5 +96,5 @@ class TestFileStorage(unittest.TestCase):
         self.assertIsInstance(storage, FileStorage)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()

@@ -3,8 +3,8 @@
 Unit tests for BaseModel class
 """
 
-import unittest
 import os
+import unittest
 import json
 from datetime import datetime
 from models.base_model import BaseModel
@@ -92,5 +92,5 @@ class TestBaseModel(unittest.TestCase):
         self.assertNotEqual(self.model, new_model)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     unittest.main()

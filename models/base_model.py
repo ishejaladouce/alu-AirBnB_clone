@@ -5,7 +5,6 @@ Defines BaseModel class for AirBnB clone
 
 import uuid
 from datetime import datetime
-import models
 
 
 class BaseModel:
@@ -22,6 +21,8 @@ class BaseModel:
             *args: Unused
             **kwargs: Dictionary representation of an instance
         """
+        from models import storage
+
         if kwargs and len(kwargs) > 0:
             # Create instance from dictionary representation
             for key, value in kwargs.items():
@@ -37,7 +38,7 @@ class BaseModel:
             self.id = str(uuid.uuid4())
             self.created_at = datetime.now()
             self.updated_at = self.created_at
-            models.storage.new(self)
+            storage.new(self)
 
     def __str__(self):
         """
@@ -53,8 +54,9 @@ class BaseModel:
         Updates the updated_at attribute with current datetime
         and saves to storage
         """
+        from models import storage
         self.updated_at = datetime.now()
-        models.storage.save()
+        storage.save()
 
     def to_dict(self):
         """
