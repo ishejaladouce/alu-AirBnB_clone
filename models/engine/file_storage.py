@@ -55,12 +55,18 @@ class FileStorage:
         """
         if os.path.exists(FileStorage.__file_path):
             try:
-                with open(FileStorage.__file_path, 'r', encoding='utf-8') as f:
+                with open(FileStorage.__file_path, 'r',
+                          encoding='utf-8') as f:
                     obj_dict = json.load(f)
 
                 for key, value in obj_dict.items():
                     class_name = value["__class__"]
+                    # Create copy without __class__ for BaseModel init
+                    obj_data = {k: v for k, v in value.items()
+                                if k != "__class__"}
+
                     if class_name == "BaseModel":
-                        FileStorage.__objects[key] = BaseModel(**value)
+                        FileStorage.__objects[key] = BaseModel(**obj_data)
             except Exception:
+                # If file is empty or has errors, do nothing
                 pass
