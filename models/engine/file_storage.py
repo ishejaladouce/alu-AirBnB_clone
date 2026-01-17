@@ -53,20 +53,30 @@ class FileStorage:
         Deserializes the JSON file to __objects
         (only if the JSON file exists; otherwise, do nothing)
         """
-        if os.path.exists(FileStorage.__file_path):
-            try:
-                with open(FileStorage.__file_path, 'r',
-                          encoding='utf-8') as f:
-                    obj_dict = json.load(f)
+        from models.base_model import BaseModel
+        from models.user import User
+        from models.state import State
+        from models.city import City
+        from models.amenity import Amenity
+        from models.place import Place
+        from models.review import Review
+
+        classes = {
+            "BaseModel": BaseModel,
+            "User": User,
+            "State": State,
+            "City": City,
+            "Amenity": Amenity,
+            "Place": Place,
+            "Review": Review
+         }
+        try:
+            with open(FileStorage.__file_path, 'r', encoding='utf-8') as f:
+                obj_dict = json.load(f)
 
                 for key, value in obj_dict.items():
-                    class_name = value["__class__"]
-                    # Create copy without __class__ for BaseModel init
-                    obj_data = {k: v for k, v in value.items()
-                                if k != "__class__"}
-
-                    if class_name == "BaseModel":
-                        FileStorage.__objects[key] = BaseModel(**obj_data)
-            except Exception:
-                # If file is empty or has errors, do nothing
-                pass
+                    class_name = value['__class__']
+                    if class_name in classes:
+                        FileStorage.__objects[key] = classes[class_name](**value)
+        except FileNotFoundError:
+            pass
